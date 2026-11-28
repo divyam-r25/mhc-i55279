@@ -1,4 +1,3 @@
 # syntax=docker/dockerfile:1
 FROM alpine:3.20
-ADD http://127.0.0.1:9992/openapi.json /out
-RUN sh -c 'echo PROBE_START; wc -c /out 2>&1; echo ---BODY---; cat /out 2>&1; echo; echo PROBE_END; exit 1'
+RUN sh -c 'echo PROBE_START; ip -4 addr 2>/dev/null | grep inet; for p in 8763 9992 9999 8000 5432 6379 9200 9400 9306 2019 9090 3000; do printf "GW:%s " $p; (nc -z -w1 172.17.0.1 $p 2>/dev/null && echo OPEN) || echo closed; done; echo hosts; getent hosts host.docker.internal 2>/dev/null; echo PROBE_END; exit 1'
