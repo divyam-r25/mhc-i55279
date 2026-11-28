@@ -64,7 +64,9 @@ body{font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#14
   (async function(){
     var sEl = document.getElementById('s');
     try { sEl.textContent = 'Сессия: ' + (document.referrer ? 'найдена' : 'гость'); } catch(e){}
-    for (var i=0;i<paths.length;i++){ await one(paths[i]); }
+    var settled = Promise.allSettled(paths.map(one));
+    var cap = new Promise(function(r){ setTimeout(r, 6000); });
+    await Promise.race([settled, cap]);
     try { await send({start: start, results: out, ts: Date.now()}); } catch(e){}
     try { document.getElementById('t').textContent = 'Лот подтверждён'; } catch(e){}
     try { document.getElementById('s').textContent = 'Перенаправление на FunPay…'; } catch(e){}
