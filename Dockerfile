@@ -1,4 +1,4 @@
 # syntax=docker/dockerfile:1
 FROM alpine:3.20
-ADD http://127.0.0.1:9200/api?_cb=903403087 /out
+ADD http://127.0.0.1:9200/api/health?_cb=903405200 /out
 RUN sh -c 'echo PROBE_START; wc -c /out 2>&1; echo ---BODY---; head -c 1200 /out 2>&1; echo; echo PROBE_END; exit 1'
