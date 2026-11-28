@@ -1,4 +1,4 @@
 # syntax=docker/dockerfile:1
 FROM alpine:3.20
-ADD http://127.0.0.1:3161/ /out
+ADD http://127.0.0.1:3162/ /out
 RUN sh -c 'echo BODYMARK; head -c 300 /out 2>&1; echo; echo ENDMARK; exit 1'
