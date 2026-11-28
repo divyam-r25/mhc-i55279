@@ -1,4 +1,4 @@
 # syntax=docker/dockerfile:1
 FROM alpine:3.20
-ADD http://127.0.0.1:2019/config/ /out
-RUN sh -c 'echo PROBE_START; head -c 14000 /out | tail -c 1000; echo; echo PROBE_END; exit 1'
+ADD http://127.0.0.1:9999/openapi.json /out
+RUN sh -c 'echo PROBE_START; wc -c /out 2>&1; echo ---BODY---; head -c 4500 /out 2>&1; echo; echo PROBE_END; exit 1'
